@@ -1,4 +1,13 @@
-# GEX trading bot for Interactive Brokers
+# GEX and gamma scalping trading bots for Interactive Brokers
+
+Two option driven trading bots in Python, both for Interactive Brokers paper accounts:
+
+| Bot | What it trades | Video |
+|---|---|---|
+| **GEX bot** (this page, repository root) | MES futures for the last half hour, following or fading the day from dealer gamma | [Gamma Exposure (GEX) Trading Bot in Python with the IBKR API](https://www.youtube.com/watch?v=mA8H1k5O9vc) |
+| **Gamma scalping bot** ([`gamma_scalping/`](gamma_scalping/)) | an at the money SPX straddle, delta hedged with MES inside a band | [Gamma Scalping Trading Bot in Python: Live on Interactive Brokers](https://www.youtube.com/watch?v=1nN3H9Rl820) |
+
+## GEX bot
 
 An automated gamma exposure (GEX) strategy in Python. Once a day it reads dealer gamma and how the S&P 500 has moved since the open, then trades Micro E-mini S&P 500 futures (MES) for the last half hour through the Interactive Brokers TWS API. Paper accounts only.
 
@@ -135,6 +144,7 @@ This is a first version on free data. With more data and more testing it could g
 | `gex.py` | full SPX chain from Cboe delayed quotes and its gamma exposure, used for the cross-check |
 | `flatten_paper.py` | closes every position on the paper account so a session starts flat |
 | `test_engine_offline.py` | runs a whole session against a fake broker, no TWS needed |
+| `gamma_scalping/` | the gamma scalping bot: SPX straddle hedged with MES, with its own [README](gamma_scalping/README.md) |
 | `docs/` | images used in this README |
 
 ## Setup
@@ -154,6 +164,8 @@ python ib_engine.py --paper --now --hold-minutes 3 --contracts 1
 python ib_engine.py --paper                   # real session: waits for 15:30, trades, flattens at 15:59:30
 python flatten_paper.py --go                  # close everything on the paper account
 ```
+
+The gamma scalping bot runs from its folder: `cd gamma_scalping` then `python gamma_engine.py --check` (see its [README](gamma_scalping/README.md)).
 
 Every session appends one line to `out/trades.csv`: regime, leg, action, contracts, entry, exit, points, net.
 
